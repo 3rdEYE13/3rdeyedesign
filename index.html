@@ -1,557 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Third Eye Design | We See What Others Miss</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%232a2a2a'/><polygon points='50,25 25,75 75,75' fill='none' stroke='%2300ff00' stroke-width='2'/><ellipse cx='50' cy='50' rx='18' ry='13' fill='none' stroke='%23ffffff' stroke-width='1.5'/><circle cx='50' cy='50' r='8' fill='%2300ff00'/><circle cx='50' cy='50' r='5' fill='%23000000'/></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --concrete: #2a2a2a;
-            --white: #ffffff;
-            --accent: #00ff00;
-            --shadow: #000000;
-            --gray: #808080;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2a2a2a">
+  <title>Third Eye Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --concrete: #2a2a2a;
+      --white: #ffffff;
+      --accent: #00ff00;
+      --shadow: #000000;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * { box-sizing: border-box; }
 
-        body {
-            font-family: 'Inconsolata', monospace;
-            background: var(--concrete);
-            color: var(--white);
-            overflow-x: hidden;
-        }
+    html, body { min-height: 100%; }
 
-        /* Noise texture overlay */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.03;
-            z-index: -1;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      background: var(--concrete);
+      color: var(--white);
+      font-family: 'Inconsolata', monospace;
+    }
 
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 2rem;
-            position: relative;
-            background: 
-                linear-gradient(135deg, transparent 0%, rgba(0, 255, 0, 0.1) 100%),
-                repeating-linear-gradient(
-                    90deg,
-                    transparent,
-                    transparent 50px,
-                    rgba(255, 255, 255, 0.03) 50px,
-                    rgba(255, 255, 255, 0.03) 51px
-                );
-        }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-        .logo-container {
-            width: 200px;
-            height: 200px;
-            margin-bottom: 3rem;
-            position: relative;
-            animation: pulse 3s ease-in-out infinite;
-        }
+    main {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(1.25rem, 5vw, 3rem);
+      text-align: center;
+      background:
+        linear-gradient(135deg, transparent 0%, rgba(0, 255, 0, 0.1) 100%),
+        repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,0.03) 50px, rgba(255,255,255,0.03) 51px);
+    }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
+    .identity {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1.5rem, 4vh, 3rem);
+      width: min(100%, 1100px);
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      outline-offset: 12px;
+    }
 
-        .logo-svg {
-            width: 100%;
-            height: 100%;
-            filter: drop-shadow(0 0 20px rgba(0, 255, 0, 0.5));
-        }
+    .logo-container {
+      width: clamp(120px, 25vmin, 200px);
+      height: clamp(120px, 25vmin, 200px);
+      flex: 0 0 auto;
+      animation: pulse 3s ease-in-out infinite;
+      transform-origin: center;
+    }
 
-        h1 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(3rem, 12vw, 10rem);
-            letter-spacing: 0.05em;
-            margin-bottom: 1rem;
-            line-height: 0.9;
-            text-shadow: 
-                3px 3px 0 var(--shadow),
-                6px 6px 0 rgba(0, 255, 0, 0.3);
-            animation: glitch-text 5s infinite;
-        }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
 
-        @keyframes glitch-text {
-            0%, 90%, 100% { text-shadow: 3px 3px 0 var(--shadow), 6px 6px 0 rgba(0, 255, 0, 0.3); }
-            92% { text-shadow: -3px -3px 0 var(--accent), 3px 3px 0 var(--shadow); }
-            94% { text-shadow: 3px -3px 0 var(--accent), -3px 3px 0 var(--shadow); }
-        }
+    .logo-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 20px rgba(0, 255, 0, 0.5));
+    }
 
-        .tagline {
-            font-size: clamp(1.2rem, 3vw, 2rem);
-            color: var(--accent);
-            margin-bottom: 3rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.3em;
-            opacity: 0;
-            animation: fade-up 1s ease-out 0.5s forwards;
-        }
+    h1 {
+      margin: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.25rem, 12vw, 10rem);
+      line-height: 0.88;
+      letter-spacing: 0.05em;
+      text-shadow: 3px 3px 0 var(--shadow), 6px 6px 0 rgba(0, 255, 0, 0.3);
+      animation: glitch-text 5s infinite;
+    }
 
-        @keyframes fade-up {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-        }
+    @keyframes glitch-text {
+      0%, 90%, 100% { text-shadow: 3px 3px 0 var(--shadow), 6px 6px 0 rgba(0, 255, 0, 0.3); }
+      92% { text-shadow: -3px -3px 0 var(--accent), 3px 3px 0 var(--shadow); }
+      94% { text-shadow: 3px -3px 0 var(--accent), -3px 3px 0 var(--shadow); }
+    }
 
-        .banksy-quote {
-            max-width: 700px;
-            font-size: 1.5rem;
-            font-style: italic;
-            margin: 3rem auto;
-            padding: 2rem;
-            border-left: 4px solid var(--accent);
-            background: rgba(0, 0, 0, 0.5);
-            opacity: 0;
-            animation: fade-up 1s ease-out 1s forwards;
-        }
+    .identity:hover .logo-svg,
+    .identity:focus-visible .logo-svg {
+      filter: drop-shadow(0 0 28px rgba(0, 255, 0, 0.75));
+    }
 
-        /* Services Grid */
-        .services {
-            padding: 6rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            background: repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 100px,
-                rgba(255, 255, 255, 0.02) 100px,
-                rgba(255, 255, 255, 0.02) 101px
-            );
-        }
+    .identity:focus-visible {
+      outline: 2px solid var(--accent);
+      border-radius: 4px;
+    }
 
-        .section-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(3rem, 8vw, 6rem);
-            text-align: center;
-            margin-bottom: 4rem;
-            letter-spacing: 0.1em;
-            position: relative;
-        }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .identity { gap: 1rem; }
+      .logo-container { width: min(24vh, 150px); height: min(24vh, 150px); }
+      h1 { font-size: clamp(2.5rem, 10vh, 5rem); }
+    }
 
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -1rem;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background: var(--accent);
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-        }
-
-        .service-card {
-            background: rgba(0, 0, 0, 0.6);
-            padding: 3rem 2rem;
-            border: 2px solid transparent;
-            position: relative;
-            transition: all 0.4s ease;
-            overflow: hidden;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.1), transparent);
-            transition: left 0.6s ease;
-        }
-
-        .service-card:hover::before {
-            left: 100%;
-        }
-
-        .service-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(0, 255, 0, 0.3);
-        }
-
-        .service-number {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 4rem;
-            color: var(--accent);
-            line-height: 1;
-            margin-bottom: 1rem;
-            opacity: 0.3;
-        }
-
-        .service-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            letter-spacing: 0.1em;
-        }
-
-        .service-description {
-            line-height: 1.8;
-            opacity: 0.9;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            padding: 8rem 2rem;
-            background: 
-                linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 255, 0, 0.1)),
-                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            text-align: center;
-            position: relative;
-        }
-
-        .cta-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            margin-bottom: 2rem;
-            letter-spacing: 0.1em;
-        }
-
-        .cta-subtitle {
-            font-size: 1.5rem;
-            margin-bottom: 3rem;
-            opacity: 0.8;
-        }
-
-        .contact-button {
-            display: inline-block;
-            padding: 2rem 4rem;
-            background: var(--accent);
-            color: var(--concrete);
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2rem;
-            letter-spacing: 0.2em;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 40px rgba(0, 255, 0, 0.4);
-        }
-
-        .contact-button::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: var(--white);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s ease, height 0.6s ease;
-        }
-
-        .contact-button:hover::before {
-            width: 400px;
-            height: 400px;
-        }
-
-        .contact-button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 60px rgba(0, 255, 0, 0.6);
-        }
-
-        .contact-button span {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Surveillance Camera Effect */
-        .camera-notice {
-            position: fixed;
-            top: 2rem;
-            right: 2rem;
-            font-family: 'Inconsolata', monospace;
-            font-size: 0.9rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            opacity: 0.6;
-            animation: blink 2s infinite;
-            z-index: 100;
-        }
-
-        @keyframes blink {
-            0%, 49%, 100% { opacity: 0.6; }
-            50%, 99% { opacity: 0.2; }
-        }
-
-        .camera-icon {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            background: var(--accent);
-            border-radius: 50%;
-            margin-right: 0.5rem;
-            animation: pulse-dot 2s infinite;
-        }
-
-        @keyframes pulse-dot {
-            0%, 100% { box-shadow: 0 0 10px var(--accent); }
-            50% { box-shadow: 0 0 20px var(--accent); }
-        }
-
-        /* Footer */
-        .footer {
-            padding: 3rem 2rem;
-            text-align: center;
-            background: rgba(0, 0, 0, 0.8);
-            border-top: 1px solid var(--gray);
-        }
-
-        .footer-content {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-info {
-            margin: 2rem 0;
-            font-size: 1.2rem;
-        }
-
-        .contact-info a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .contact-info a:hover {
-            text-shadow: 0 0 10px var(--accent);
-        }
-
-        .footer-note {
-            opacity: 0.5;
-            font-size: 0.9rem;
-            margin-top: 2rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .logo-container {
-                width: 150px;
-                height: 150px;
-            }
-
-            .banksy-quote {
-                font-size: 1.2rem;
-                padding: 1.5rem;
-            }
-
-            .service-card {
-                padding: 2rem 1.5rem;
-            }
-
-            .contact-button {
-                padding: 1.5rem 3rem;
-                font-size: 1.5rem;
-            }
-
-            .camera-notice {
-                font-size: 0.7rem;
-            }
-        }
-
-        /* Scroll reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s ease;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+    @media (prefers-reduced-motion: reduce) {
+      .logo-container, h1 { animation: none; }
+    }
+  </style>
 </head>
 <body>
-    <!-- Surveillance Notice -->
-    <div class="camera-notice">
-        <span class="camera-icon"></span>
-        We're Watching
-    </div>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="logo-container">
-            <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                <!-- All-seeing eye with triangle -->
-                <defs>
-                    <radialGradient id="eyeGlow">
-                        <stop offset="0%" style="stop-color:#00ff00;stop-opacity:0.8" />
-                        <stop offset="100%" style="stop-color:#00ff00;stop-opacity:0" />
-                    </radialGradient>
-                </defs>
-                
-                <!-- Rays -->
-                <g fill="#ffffff" opacity="0.9">
-                    <polygon points="100,30 95,10 105,10" transform="rotate(0 100 100)"/>
-                    <polygon points="100,30 95,10 105,10" transform="rotate(30 100 100)"/>
-                    <polygon points="100,30 95,10 105,10" transform="rotate(60 100 100)"/>
-                    <polygon points="100,30 95,10 105,10" transform="rotate(90 100 100)"/>
-                    <polygon points="100,30 95,10 105,10" transform="rotate(120 100 100)"/>
-                    <polygon points="100,30 95,10 105,10" transform="rotate(150 100 100)"/>
-                    <polygon points="100,30 95,10 105,10" transform="rotate(180 100 100)"/>
-                    <polygon points="100,30 95,10 105,10" transform="rotate(210 100 100)"/>
-                    <polygon points="100,30 95,10 105,10" transform="rotate(240 100 100)"/>
-                    <polygon points="100,30 95,10 105,10" transform="rotate(270 100 100)"/>
-                    <polygon points="100,30 95,10 105,10" transform="rotate(300 100 100)"/>
-                    <polygon points="100,30 95,10 105,10" transform="rotate(330 100 100)"/>
-                </g>
-                
-                <!-- Triangle -->
-                <polygon points="100,40 40,160 160,160" fill="none" stroke="#ffffff" stroke-width="4"/>
-                <polygon points="100,45 45,155 155,155" fill="none" stroke="#ffffff" stroke-width="2"/>
-                
-                <!-- Eye -->
-                <ellipse cx="100" cy="100" rx="40" ry="30" fill="none" stroke="#ffffff" stroke-width="3"/>
-                <ellipse cx="100" cy="100" rx="35" ry="25" fill="none" stroke="#ffffff" stroke-width="2"/>
-                <ellipse cx="100" cy="100" rx="30" ry="20" fill="none" stroke="#ffffff" stroke-width="2"/>
-                <circle cx="100" cy="100" r="20" fill="#00ff00"/>
-                <circle cx="100" cy="100" r="15" fill="#000000"/>
-                <circle cx="105" cy="95" r="5" fill="#00ff00"/>
-                <circle cx="100" cy="100" r="30" fill="url(#eyeGlow)" opacity="0.3"/>
-            </svg>
-        </div>
-
-        <h1>THIRD EYE<br>DESIGN</h1>
-        <p class="tagline">We See What Others Miss</p>
-        
-        <div class="banksy-quote">
-            "Art should comfort the disturbed<br>and disturb the comfortable"
-        </div>
-    </section>
-
-    <!-- Services -->
-    <section class="services">
-        <h2 class="section-title reveal">What We Do</h2>
-        <div class="services-grid">
-            <div class="service-card reveal">
-                <div class="service-number">01</div>
-                <h3 class="service-title">Web Design</h3>
-                <p class="service-description">
-                    Sites that don't just exist—they demand attention. Clean code, bold aesthetics, zero compromise. Your competition wishes they thought of it first.
-                </p>
-            </div>
-            <div class="service-card reveal">
-                <div class="service-number">02</div>
-                <h3 class="service-title">Branding & Logos</h3>
-                <p class="service-description">
-                    Identity that makes people stop scrolling. Memorable marks that stick in minds and look good on everything from business cards to billboards.
-                </p>
-            </div>
-            <div class="service-card reveal">
-                <div class="service-number">03</div>
-                <h3 class="service-title">Ecommerce Solutions</h3>
-                <p class="service-description">
-                    Stores that convert browsers into buyers. Fast, secure, beautiful. We handle the tech so you can focus on selling what you're good at.
-                </p>
-            </div>
-            <div class="service-card reveal">
-                <div class="service-number">04</div>
-                <h3 class="service-title">Custom Artwork</h3>
-                <p class="service-description">
-                    Visual communication that breaks through the noise. Illustrations, graphics, concepts that make your message impossible to ignore.
-                </p>
-            </div>
-            <div class="service-card reveal">
-                <div class="service-number">05</div>
-                <h3 class="service-title">SEO & Visibility</h3>
-                <p class="service-description">
-                    Beautiful sites mean nothing if no one finds them. We make Google notice. Strategic optimization that puts you where your customers are looking.
-                </p>
-            </div>
-            <div class="service-card reveal">
-                <div class="service-number">06</div>
-                <h3 class="service-title">Brand Strategy</h3>
-                <p class="service-description">
-                    More than just looking good—knowing who you are and why it matters. Positioning, voice, message. The foundation everything else is built on.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-        <h2 class="cta-title">What Are You Looking At?</h2>
-        <p class="cta-subtitle">Stop staring. Start a conversation.</p>
-        <a href="mailto:enquiries@thirdeyedesign.co.uk" class="contact-button">
-            <span>GET IN TOUCH</span>
-        </a>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-note">
-                &copy; 2025 Third Eye Design. We see everything.<br>
-                Web design, logos, artwork, ecommerce solutions, SEO, branding.
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Scroll reveal animation
-        const reveals = document.querySelectorAll('.reveal');
-        
-        const revealOnScroll = () => {
-            reveals.forEach(element => {
-                const elementTop = element.getBoundingClientRect().top;
-                const windowHeight = window.innerHeight;
-                
-                if (elementTop < windowHeight - 100) {
-                    element.classList.add('active');
-                }
-            });
-        };
-
-        window.addEventListener('scroll', revealOnScroll);
-        revealOnScroll(); // Initial check
-
-        // Parallax effect on hero
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const hero = document.querySelector('.hero');
-            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-        });
-    </script>
+  <main>
+    <a class="identity" href="mailto:enquiries@thirdeyedesign.co.uk" aria-label="Email Third Eye Design at enquiries@thirdeyedesign.co.uk">
+      <div class="logo-container" aria-hidden="true">
+        <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="eyeGlow">
+              <stop offset="0%" stop-color="#00ff00" stop-opacity="0.8" />
+              <stop offset="100%" stop-color="#00ff00" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g fill="#ffffff" opacity="0.9">
+            <polygon points="100,30 95,10 105,10" transform="rotate(0 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(30 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(60 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(90 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(120 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(150 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(180 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(210 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(240 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(270 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(300 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(330 100 100)" />
+          </g>
+          <polygon points="100,40 40,160 160,160" fill="none" stroke="#ffffff" stroke-width="4" />
+          <polygon points="100,45 45,155 155,155" fill="none" stroke="#ffffff" stroke-width="2" />
+          <ellipse cx="100" cy="100" rx="40" ry="30" fill="none" stroke="#ffffff" stroke-width="3" />
+          <ellipse cx="100" cy="100" rx="35" ry="25" fill="none" stroke="#ffffff" stroke-width="2" />
+          <ellipse cx="100" cy="100" rx="30" ry="20" fill="none" stroke="#ffffff" stroke-width="2" />
+          <circle cx="100" cy="100" r="20" fill="#00ff00" />
+          <circle cx="100" cy="100" r="15" fill="#000000" />
+          <circle cx="105" cy="95" r="5" fill="#00ff00" />
+          <circle cx="100" cy="100" r="30" fill="url(#eyeGlow)" opacity="0.3" />
+        </svg>
+      </div>
+      <h1>THIRD EYE<br>DESIGN</h1>
+    </a>
+  </main>
 </body>
 </html>
