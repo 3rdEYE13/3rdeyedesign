@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2a2a2a">
+  <title>Third Eye Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --concrete: #2a2a2a;
+      --white: #ffffff;
+      --accent: #00ff00;
+      --shadow: #000000;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      background: var(--concrete);
+      color: var(--white);
+      font-family: 'Inconsolata', monospace;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    main {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(1.25rem, 5vw, 3rem);
+      text-align: center;
+      background:
+        linear-gradient(135deg, transparent 0%, rgba(0, 255, 0, 0.1) 100%),
+        repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,0.03) 50px, rgba(255,255,255,0.03) 51px);
+    }
+
+    .identity {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1.5rem, 4vh, 3rem);
+      width: min(100%, 1100px);
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      outline-offset: 12px;
+    }
+
+    .logo-container {
+      width: clamp(120px, 25vmin, 200px);
+      height: clamp(120px, 25vmin, 200px);
+      flex: 0 0 auto;
+      animation: pulse 3s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .logo-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 20px rgba(0, 255, 0, 0.5));
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.25rem, 12vw, 10rem);
+      line-height: 0.88;
+      letter-spacing: 0.05em;
+      text-shadow: 3px 3px 0 var(--shadow), 6px 6px 0 rgba(0, 255, 0, 0.3);
+      animation: glitch-text 5s infinite;
+    }
+
+    @keyframes glitch-text {
+      0%, 90%, 100% { text-shadow: 3px 3px 0 var(--shadow), 6px 6px 0 rgba(0, 255, 0, 0.3); }
+      92% { text-shadow: -3px -3px 0 var(--accent), 3px 3px 0 var(--shadow); }
+      94% { text-shadow: 3px -3px 0 var(--accent), -3px 3px 0 var(--shadow); }
+    }
+
+    .identity:hover .logo-svg,
+    .identity:focus-visible .logo-svg {
+      filter: drop-shadow(0 0 28px rgba(0, 255, 0, 0.75));
+    }
+
+    .identity:focus-visible {
+      outline: 2px solid var(--accent);
+      border-radius: 4px;
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) {
+      .identity { gap: 1rem; }
+      .logo-container { width: min(24vh, 150px); height: min(24vh, 150px); }
+      h1 { font-size: clamp(2.5rem, 10vh, 5rem); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo-container, h1 { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="identity" href="mailto:enquiries@thirdeyedesign.co.uk" aria-label="Email Third Eye Design at enquiries@thirdeyedesign.co.uk">
+      <div class="logo-container" aria-hidden="true">
+        <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="eyeGlow">
+              <stop offset="0%" stop-color="#00ff00" stop-opacity="0.8" />
+              <stop offset="100%" stop-color="#00ff00" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g fill="#ffffff" opacity="0.9">
+            <polygon points="100,30 95,10 105,10" transform="rotate(0 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(30 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(60 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(90 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(120 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(150 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(180 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(210 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(240 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(270 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(300 100 100)" />
+            <polygon points="100,30 95,10 105,10" transform="rotate(330 100 100)" />
+          </g>
+          <polygon points="100,40 40,160 160,160" fill="none" stroke="#ffffff" stroke-width="4" />
+          <polygon points="100,45 45,155 155,155" fill="none" stroke="#ffffff" stroke-width="2" />
+          <ellipse cx="100" cy="100" rx="40" ry="30" fill="none" stroke="#ffffff" stroke-width="3" />
+          <ellipse cx="100" cy="100" rx="35" ry="25" fill="none" stroke="#ffffff" stroke-width="2" />
+          <ellipse cx="100" cy="100" rx="30" ry="20" fill="none" stroke="#ffffff" stroke-width="2" />
+          <circle cx="100" cy="100" r="20" fill="#00ff00" />
+          <circle cx="100" cy="100" r="15" fill="#000000" />
+          <circle cx="105" cy="95" r="5" fill="#00ff00" />
+          <circle cx="100" cy="100" r="30" fill="url(#eyeGlow)" opacity="0.3" />
+        </svg>
+      </div>
+      <h1>THIRD EYE<br>DESIGN</h1>
+    </a>
+  </main>
+</body>
+</html>
